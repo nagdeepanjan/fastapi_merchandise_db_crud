@@ -1,11 +1,12 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from models import Product
 from database import engine, Base, SessionLocal
 import database_models
+from sqlalchemy.orm import Session
 
 app= FastAPI()
 
-# This is run when there is no table.
+# Create missing tables in DB
 database_models.Base.metadata.create_all(engine)
 
 products = [Product(id=1, name="Phone", price=5.00, quantity=10, description="My first product"),
@@ -13,6 +14,15 @@ products = [Product(id=1, name="Phone", price=5.00, quantity=10, description="My
             Product(id=3, name="TV", price=87.00, quantity=1, description="Akai")
             ]
 # This is run only if the table is empty.
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
 def init_db():
     db = SessionLocal()
     count = db.query(database_models.Product).count()
@@ -21,7 +31,6 @@ def init_db():
             db.add(database_models.Product(**product.model_dump()))
         db.commit()
 init_db()
-
 # End of initialization
 
 
@@ -30,16 +39,15 @@ def read_root():
     return {"Hello": "World"}
 
 @app.get("/products")
-def get_all_products():
-    db=SessionLocal()
-    db.query()
-    return products
+def get_all_products(db: Session = Depends(get_db)):
+    db_products = db.query(database_models.Product).all()
+    return db_products
 
 @app.get("/products/{id}")
-def get_product(id: int):
-    for product in products:
-        if product.id == id:
-            return product
+def get_product(id: int, db: Session = Depends(get_db)):
+    db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
+    if db_product:
+        return db_product
     return {"message": "Product not found"}
 
 @app.post("/products")
