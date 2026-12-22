@@ -1,0 +1,131 @@
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==========================
+# Virtual Environments
+# ==========================
+.venv/
+venv/
+env/
+ENV/
+
+# ==========================
+# Environment Variables
+# ==========================
+.env
+.env.*
+!.env.example
+
+# ==========================
+# IDEs and Editors
+# ==========================
+
+# PyCharm / JetBrains
+.idea/
+
+# VS Code
+.vscode/
+
+# ==========================
+# Testing
+# ==========================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+
+# ==========================
+# Type Checking / Linting
+# ==========================
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# ==========================
+# Build and Distribution
+# ==========================
+build/
+dist/
+*.egg-info/
+*.egg
+
+# ==========================
+# Logs
+# ==========================
+*.log
+logs/
+
+# ==========================
+# Local Databases
+# ==========================
+*.sqlite
+*.sqlite3
+*.db
+
+# ==========================
+# Temporary Files
+# ==========================
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Jupyter Notebooks
+# ==========================
+.ipynb_checkpoints/
+
+# ==========================
+# React / Node.js
+# ==========================
+
+# Dependencies
+node_modules/
+
+# Production builds
+dist/
+build/
+
+# Vite
+.vite/
+*.local
+
+# Next.js (if applicable)
+.next/
+out/
+
+# Testing
+coverage/
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Package manager caches
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment variables
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
