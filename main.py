@@ -6,7 +6,7 @@ import database_models
 from sqlalchemy.orm import Session
 app= FastAPI()
 
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "*.netlify.app"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "https://fastapi-merchandise-frontend.netlify.app"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 # Create missing tables in DB
 database_models.Base.metadata.create_all(engine)
