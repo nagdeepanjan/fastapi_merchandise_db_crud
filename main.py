@@ -4,11 +4,6 @@ from models import Product
 from database import engine, Base, SessionLocal, get_db
 import database_models
 from sqlalchemy.orm import Session
-#from dotenv import load_dotenv
-#import os
-
-#load_dotenv()
-#FRONTEND_URL = os.getenv("FRONTEND_URL")
 app= FastAPI()
 
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000", "*.netlify.app"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
